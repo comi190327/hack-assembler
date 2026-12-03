@@ -2,6 +2,41 @@ import 'package:HackAssembler/SymbolTable.dart';
 import 'package:test/test.dart';
 
 void main() {
+  group('contains', () {
+    test('定義済みシンボル', () {
+      final symbol = SymbolTable();
+      expect(symbol.contains('R0'), true);
+      expect(symbol.contains('R1'), true);
+      expect(symbol.contains('R2'), true);
+      expect(symbol.contains('R3'), true);
+      expect(symbol.contains('R4'), true);
+      expect(symbol.contains('R5'), true);
+      expect(symbol.contains('R6'), true);
+      expect(symbol.contains('R7'), true);
+      expect(symbol.contains('R8'), true);
+      expect(symbol.contains('R9'), true);
+      expect(symbol.contains('R10'), true);
+      expect(symbol.contains('R11'), true);
+      expect(symbol.contains('R12'), true);
+      expect(symbol.contains('R13'), true);
+      expect(symbol.contains('R14'), true);
+      expect(symbol.contains('R15'), true);
+      expect(symbol.contains('SP'), true);
+      expect(symbol.contains('LCL'), true);
+      expect(symbol.contains('ARG'), true);
+      expect(symbol.contains('THIS'), true);
+      expect(symbol.contains('THAT'), true);
+      expect(symbol.contains('SCREEN'), true);
+      expect(symbol.contains('KBD'), true);
+    });
+
+    test('number', () {
+      final symbol = SymbolTable();
+      expect(symbol.contains('0'), true);
+      expect(symbol.contains('3'), true);
+      expect(symbol.contains('5'), true);
+    });
+  });
   group('getAddress', () {
     test('定義済みシンボル', () {
       final symbol = SymbolTable();

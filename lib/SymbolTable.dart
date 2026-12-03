@@ -10,6 +10,10 @@ class SymbolTable {
     'KBD': 0x6000,
   };
 
+  bool contains(String symbol) {
+    return _table.containsKey(symbol) || int.tryParse(symbol) != null;
+  }
+
   int getAddress(String symbol) {
     if (_table.containsKey(symbol)) {
       return _table[symbol]!;

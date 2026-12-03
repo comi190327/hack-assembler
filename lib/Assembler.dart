@@ -10,7 +10,8 @@ List<String> assemble(List<String> asm, SymbolTable s) {
     p.advance();
     switch (p.instructionType()) {
       case InstructionType.A:
-        final n = s.getAddress(p.symbol());
+        final symbol = p.symbol();
+        final n = s.contains(symbol) ? s.getAddress(symbol) : 0;
         final str = n.toRadixString(2);
         codes.add(str.padLeft(16, '0'));
         break;
