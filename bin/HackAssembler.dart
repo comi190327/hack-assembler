@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:HackAssembler/Assembler.dart';
+import 'package:HackAssembler/SymbolTable.dart';
 
 void main(List<String> arguments) async {
   // print('Hello, $arguments!'); // Change this line
@@ -8,7 +9,9 @@ void main(List<String> arguments) async {
   RegExp exp = RegExp(r'(?<File>.*)\.asm$');
   final match = exp.firstMatch(arguments[0])!;
   final lines = await f.readAsLines();
-  final codes = assemble(lines);
+  final s = SymbolTable();
+  assemble(lines, s);
+  final codes = assemble(lines, s);
   final name = match.namedGroup('File');
   final hack = File('$name.hack').openWrite();
   hack.done.ignore();

@@ -2,10 +2,9 @@ import 'package:HackAssembler/Code.dart';
 import 'package:HackAssembler/Parser.dart';
 import 'package:HackAssembler/SymbolTable.dart';
 
-List<String> assemble(List<String> asm) {
+List<String> assemble(List<String> asm, SymbolTable s) {
   final p = Parser(asm);
   final c = Code();
-  final s = SymbolTable();
   final codes = <String>[];
   while (p.hasMoreLines()) {
     p.advance();
