@@ -2,6 +2,14 @@ import 'package:HackAssembler/SymbolTable.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('addEntry', () {
+    final symbol = SymbolTable();
+    expect(symbol.contains('FOO'), false);
+    symbol.addEntry('FOO', 100);
+    expect(symbol.contains('FOO'), true);
+    expect(symbol.getAddress('FOO'), 100);
+  });
+
   group('contains', () {
     test('定義済みシンボル', () {
       final symbol = SymbolTable();

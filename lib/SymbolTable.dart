@@ -10,6 +10,10 @@ class SymbolTable {
     'KBD': 0x6000,
   };
 
+  void addEntry(String symbol, int address) {
+    _table[symbol] = address;
+  }
+
   bool contains(String symbol) {
     return _table.containsKey(symbol) || int.tryParse(symbol) != null;
   }
