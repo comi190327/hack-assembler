@@ -1,17 +1,19 @@
 import 'package:HackAssembler/Code.dart';
 import 'package:HackAssembler/Parser.dart';
+import 'package:HackAssembler/SymbolTable.dart';
 
 List<String> assemble(List<String> asm) {
   final p = Parser(asm);
   final c = Code();
+  final s = SymbolTable();
   final codes = <String>[];
   while (p.hasMoreLines()) {
     p.advance();
     switch (p.instructionType()) {
       case InstructionType.A:
-        final n = int.parse(p.symbol());
-        final s = n.toRadixString(2);
-        codes.add(s.padLeft(16, '0'));
+        final n = s.getAddress(p.symbol());
+        final str = n.toRadixString(2);
+        codes.add(str.padLeft(16, '0'));
         break;
       case InstructionType.C:
         final comp = c.comp(p.comp());
