@@ -22,7 +22,8 @@ List<String> assemble(List<String> asm, SymbolTable s) {
         codes.add('111$comp$dest$jump');
         break;
       case InstructionType.L:
-        break; //TODO Lの場合は何もしない
+        s.addEntry(p.symbol(), codes.length);
+        break;
     }
   }
   return codes;
